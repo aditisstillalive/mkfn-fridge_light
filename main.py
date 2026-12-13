@@ -15,8 +15,8 @@ OUT_DIR = sys.argv[1] if len(sys.argv) > 1 else "/output"
 # Each draft takes a different angle on the same scene.
 DRAFTS = [
     {   # the household chain: the blamed dog is guilty too
-        "text": "I clicked on at 3:12: Gran's cold lasagna, fork in the dish, "
-                "'just evening out the edge.' Breakfast, you'll blame the dog. "
+        "text": "I clicked on at 3:12: Gran's cold lasagna, fork in the pan, "
+                "'just evening out the edge.' You'll blame the dog at breakfast. "
                 "Fair. He did the other edge at 2:40.",
         "leftover": "Gran's cold lasagna", "excuse": "just evening out the edge",
         "blame": "the dog", "turn": "He did the other edge at 2:40",
@@ -82,11 +82,12 @@ def problems(draft):
     for part in ("leftover", "excuse", "blame", "turn"):
         if draft[part] not in text:
             found.append(f"{part} not in text")
-    if not text.rstrip(".").endswith(draft["turn"].rstrip(".")):
+    if not text.rstrip(".!?").endswith(draft["turn"].rstrip(".!?")):
         found.append("turn is not the final clause")
     if not text.endswith((".", "!", "?")):
         found.append("line stops mid-sentence")
-    if not any(w in text.split() for w in ("I", "I'll", "me")):
+    words = [w.strip(".,:;'?!") for w in text.split()]
+    if not any(w in ("I", "I'll", "I'm", "me", "my") for w in words):
         found.append("not in the light's voice")
     return found
 
