@@ -16,8 +16,8 @@ OUT_DIR = sys.argv[1] if len(sys.argv) > 1 else "/output"
 DRAFTS = [
     {   # the household chain: the blamed dog is guilty too
         "text": "I clicked on at 3:12: Gran's cold lasagna, fork in the dish, "
-                "'just evening out the edge.' At breakfast you'll blame the dog. "
-                "Fair. He did the other edge at 2:40",
+                "'just evening out the edge.' Breakfast, you'll blame the dog. "
+                "Fair. He did the other edge at 2:40.",
         "leftover": "Gran's cold lasagna", "excuse": "just evening out the edge",
         "blame": "the dog", "turn": "He did the other edge at 2:40",
     },
@@ -84,6 +84,10 @@ def problems(draft):
             found.append(f"{part} not in text")
     if not text.rstrip(".").endswith(draft["turn"].rstrip(".")):
         found.append("turn is not the final clause")
+    if not text.endswith((".", "!", "?")):
+        found.append("line stops mid-sentence")
+    if not any(w in text.split() for w in ("I", "I'll", "me")):
+        found.append("not in the light's voice")
     return found
 
 
